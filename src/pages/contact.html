@@ -1,0 +1,83 @@
+<section class="hero hero-sm">
+  {{HERO_LINES}}
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="container">
+    <span class="eyebrow fade-in">Premier entretien offert</span>
+    <h1 class="split">
+      <span class="line"><span style="animation-delay:.2s">Parlons de</span></span>
+      <span class="line"><span style="animation-delay:.35s">votre <em>patrimoine</em></span></span>
+    </h1>
+    <p class="lead fade-in" style="animation-delay:.7s">À Strasbourg, partout en France, ou en visio.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="split-block top">
+      <div class="reveal">
+        <span class="eyebrow">Coordonnées</span>
+        <h2>Un interlocuteur <em>unique</em></h2>
+        <div class="contact-line"><span>E-mail</span><a href="mailto:es@egregoreconseil.com">es@egregoreconseil.com</a></div>
+        <div class="contact-line"><span>Téléphone</span><a href="tel:+33614239607">06 14 23 96 07</a></div>
+        <div class="contact-line"><span>Cabinet</span><div>12, rue du Général Picquart<br>67000 Strasbourg</div></div>
+        <p style="margin-top:26px;font-size:.9rem;color:var(--muted)">Aucun démarchage, aucune transmission de vos informations à des tiers.</p>
+      </div>
+      <div class="panel reveal">
+        <span class="eyebrow">Renseignez votre situation</span>
+        <form id="contact-form" class="form" novalidate>
+          <div class="field"><label for="prenom">Prénom *</label><input id="prenom" name="prenom" autocomplete="given-name" required></div>
+          <div class="field"><label for="nom">Nom *</label><input id="nom" name="nom" autocomplete="family-name" required></div>
+          <div class="field"><label for="email">E-mail *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="telephone">Téléphone</label><input id="telephone" name="telephone" type="tel" autocomplete="tel"></div>
+          <div class="field full">
+            <label for="profil">Vous êtes</label>
+            <select id="profil" name="profil">
+              <option>Particulier</option>
+              <option>Entrepreneur / dirigeant</option>
+              <option>Famille actionnaire</option>
+              <option>Association / fondation</option>
+              <option>Sportif professionnel</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="sujet">Votre problématique principale</label>
+            <select id="sujet" name="sujet">
+              <option>Préparer ma retraite</option>
+              <option>Investir mon épargne</option>
+              <option>Transmission / succession</option>
+              <option>Optimisation fiscale</option>
+              <option>Prévoyance famille / entreprise</option>
+              <option>Investissement immobilier</option>
+              <option>Constitution de capital</option>
+              <option>Gestion de trésorerie d'entreprise</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="field full"><label for="message">Votre message</label><textarea id="message" name="message"></textarea></div>
+          <p class="form-note full">Merci de ne transmettre aucune donnée sensible (santé, numéros de compte, pièces d'identité) par ce formulaire.</p>
+          <div class="full"><button class="btn btn-primary" type="submit">Envoyer ma demande <span class="arrow">→</span></button></div>
+          <p class="form-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Préparez votre bilan</span>
+        <h2>Les documents <em>utiles</em></h2>
+      </div>
+      <p>Pour un premier bilan patrimonial complet, rassemblez si possible les pièces suivantes.</p>
+    </div>
+    <div class="grid grid-4 reveal-stagger">
+      <div class="card"><h3>Personnel</h3><p>Pièce d'identité, livret de famille, contrat de mariage, jugement de divorce le cas échéant.</p></div>
+      <div class="card"><h3>Fiscal</h3><p>Avis d'impôt sur le revenu et d'IFI, déclarations de revenus, avis de taxe foncière.</p></div>
+      <div class="card"><h3>Patrimonial</h3><p>Relevés bancaires, contrats d'assurance vie, actes de propriété, offres de prêt et tableaux d'amortissement.</p></div>
+      <div class="card"><h3>Professionnel</h3><p>Statuts de société, bilans, contrats de prévoyance, le cas échéant.</p></div>
+    </div>
+  </div>
+</section>
