@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /design-pack.html
+Disallow: /assets/design-pack/

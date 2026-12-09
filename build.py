@@ -40,7 +40,11 @@ PAGES = [
     ("honoraires.html", "Honoraires — EGREGORE Conseil", "Mode de rémunération et honoraires du cabinet EGREGORE Conseil."),
     ("confidentialite.html", "Confidentialité — EGREGORE Conseil", "Politique de confidentialité du site EGREGORE Conseil."),
     ("rgpd.html", "RGPD — EGREGORE Conseil", "Politique de protection des données personnelles d'EGREGORE Conseil."),
+    ("design-pack.html", "Design pack — EGREGORE Conseil", "Logos, couleurs, typographies et papeterie d'EGREGORE Conseil."),
 ]
+
+# Pages accessibles par lien direct seulement : hors menu, non indexées.
+NOINDEX = {"design-pack.html"}
 
 HEAD = """<!DOCTYPE html>
 <html lang="fr" class="no-js">
@@ -49,7 +53,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#0b0c0e">
+<meta name="theme-color" content="#0b0c0e">{robots}
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
@@ -171,7 +175,8 @@ def main() -> None:
         )
         url = SITE_URL + "/" + ("" if fname == "index.html" else fname)
         html = (
-            HEAD.format(title=title, desc=desc, url=url)
+            HEAD.format(title=title, desc=desc, url=url,
+                        robots='\n<meta name="robots" content="noindex, nofollow">' if fname in NOINDEX else "")
             + HEADER.format(links=links)
             + body
             + FOOTER
