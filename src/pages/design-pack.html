@@ -1,211 +1,409 @@
 <style>
-  .dp-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  /* ---------- hero ---------- */
+  .dp-hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(40px, 6vw, 90px); align-items: center; }
+  .dp-hero-art { border: 1px solid var(--line); background: linear-gradient(160deg, var(--surface), var(--bg-2)); border-radius: var(--radius); aspect-ratio: 4 / 3.4; display: grid; place-items: center; position: relative; overflow: hidden; }
+  .dp-hero-art .big-sym { position: absolute; width: 74%; right: -14%; bottom: -16%; opacity: .07; }
+  .dp-hero-art .logo { width: 70%; position: relative; }
+  .dp-toc { list-style: none; padding: 0; margin: 46px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .dp-toc a { display: flex; align-items: baseline; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--text); font-size: .9rem; transition: color .3s, padding .4s var(--ease); }
+  .dp-toc a span { font-size: .68rem; font-weight: 600; letter-spacing: .16em; color: var(--orange-light); }
+  .dp-toc a:hover { color: var(--orange-light); padding-left: 8px; }
+
+  /* ---------- commun ---------- */
+  .dp-h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); margin: 80px 0 28px; }
+  .dp-dl { display: flex; flex-wrap: wrap; gap: 8px; }
+  .dp-dl a { font-size: .66rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: 7px 11px; border: 1px solid var(--line-strong); border-radius: var(--radius); color: var(--text-soft); transition: color .3s, border-color .3s; }
+  .dp-dl a:hover { color: var(--orange-light); border-color: var(--orange-light); }
+
+  /* ---------- 01 concept ---------- */
+  .concept { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(40px, 7vw, 110px); align-items: center; }
+  .concept-art { background: #fff; border-radius: var(--radius); aspect-ratio: 1; display: grid; place-items: center; }
+  .concept-art img { width: 62%; }
+  .concept-list { list-style: none; padding: 0; margin: 0; counter-reset: c; }
+  .concept-list li { counter-increment: c; display: grid; grid-template-columns: 56px 1fr; gap: 10px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+  .concept-list li:first-child { border-top: 1px solid var(--line); }
+  .concept-list li::before { content: "0" counter(c); font-family: var(--serif); font-size: 1.6rem; color: var(--orange-light); line-height: 1; }
+  .concept-list h3 { font-size: 1.35rem; margin: 0 0 6px; }
+  .concept-list p { margin: 0; font-size: .95rem; }
+
+  /* ---------- 02 logo ---------- */
+  .dp-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
   .dp-tile { background: var(--bg); display: flex; flex-direction: column; }
-  .dp-art { aspect-ratio: 16 / 9; display: grid; place-items: center; padding: 36px; }
-  .dp-art img { max-height: 100%; max-width: 78%; }
+  .dp-art { aspect-ratio: 16 / 10; display: grid; place-items: center; padding: 32px; }
+  .dp-art img { max-height: 100%; max-width: 80%; }
   .dp-art.light { background: #ffffff; }
   .dp-art.cream { background: #f7f5f2; }
   .dp-art.dark { background: #1e1e1e; }
   .dp-art.orange { background: #e8711a; }
   .dp-art.sym img { max-width: 34%; }
   .dp-meta { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; border-top: 1px solid var(--line); }
-  .dp-meta strong { font-size: .9rem; font-weight: 500; }
-  .dp-dl { display: flex; gap: 8px; }
-  .dp-dl a { font-size: .66rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: 7px 11px; border: 1px solid var(--line-strong); border-radius: var(--radius); color: var(--text-soft); transition: color .3s, border-color .3s; }
-  .dp-dl a:hover { color: var(--orange-light); border-color: var(--orange-light); }
-  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
+  .dp-meta strong { display: block; font-size: .92rem; font-weight: 500; }
+  .dp-meta small { display: block; font-size: .78rem; color: var(--muted); }
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 26px; }
+  .sizes div { background: var(--bg-2); padding: 22px; }
+  .sizes strong { display: block; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+  .sizes span { font-family: var(--serif); font-size: 1.35rem; color: var(--text); line-height: 1.2; }
+  .dont { list-style: none; padding: 0; margin: 0; }
+  .dont li { position: relative; padding: 14px 0 14px 34px; border-bottom: 1px solid var(--line); }
+  .dont li:last-child { border-bottom: 0; }
+  .dont li::before { content: "×"; position: absolute; left: 0; top: 10px; font-size: 1.3rem; color: #e0533a; }
+
+  /* ---------- 03 couleurs ---------- */
+  .sw-main { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .sw-small { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 18px; }
   .swatch { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--bg); cursor: pointer; text-align: left; padding: 0; font: inherit; color: inherit; transition: transform .4s var(--ease), border-color .4s; }
   .swatch:hover { transform: translateY(-4px); border-color: var(--line-strong); }
-  .swatch .chip { height: 120px; }
-  .swatch .info { padding: 16px 18px; }
+  .swatch .chip { height: 150px; position: relative; }
+  .sw-small .swatch .chip { height: 80px; }
+  .swatch .role { position: absolute; left: 14px; top: 14px; font-size: .62rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; padding: 5px 8px; border-radius: 3px; background: rgba(0,0,0,.35); color: #fff; }
+  .swatch .info { padding: 16px 18px 18px; }
   .swatch .name { color: var(--text); font-weight: 500; }
   .swatch .hex { font-family: ui-monospace, Consolas, monospace; font-size: .85rem; color: var(--orange-light); }
-  .swatch .use { font-size: .8rem; color: var(--muted); margin-top: 6px; line-height: 1.5; }
-  .type-specimen { border-top: 1px solid var(--line); padding: 40px 0; display: grid; grid-template-columns: 260px 1fr; gap: 40px; }
-  .type-specimen .label { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
-  .type-specimen .label strong { display: block; font-size: 1rem; letter-spacing: 0; text-transform: none; margin-top: 8px; }
-  .spec-serif { font-family: var(--serif); color: var(--text); font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1.05; }
-  .spec-sans { font-family: var(--sans); color: var(--text); font-size: 1.15rem; }
-  .card-visit { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-  .card-visit img { width: 100%; border-radius: 6px; box-shadow: 0 30px 60px rgba(0,0,0,.5); transition: transform .6s var(--ease); }
-  .card-visit figure { margin: 0; }
-  .card-visit figure:hover img { transform: translateY(-6px) rotate(-.6deg); }
-  .card-visit figcaption { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; font-size: .85rem; color: var(--muted); }
+  .swatch .codes { font-family: ui-monospace, Consolas, monospace; font-size: .72rem; color: var(--muted); margin-top: 8px; line-height: 1.7; }
+  .swatch .use { font-size: .8rem; color: var(--text-soft); margin-top: 8px; line-height: 1.5; }
+  .ratio { display: flex; height: 56px; margin-top: 44px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+  .ratio div { display: flex; align-items: flex-end; padding: 8px 10px; font-size: .68rem; font-weight: 600; letter-spacing: .08em; white-space: nowrap; overflow: hidden; }
+  .ratio-note { font-size: .85rem; color: var(--muted); margin-top: 14px; }
+
+  /* ---------- 04 typographie ---------- */
+  .type-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .type-card { border: 1px solid var(--line); background: linear-gradient(160deg, var(--surface), var(--bg-2)); border-radius: var(--radius); padding: clamp(28px, 4vw, 44px); }
+  .type-card .lab { font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .type-card .glyph { color: var(--text); line-height: 1; margin: 26px 0 22px; font-size: clamp(5rem, 10vw, 8rem); }
+  .type-card .weights { font-size: .85rem; color: var(--text-soft); }
+  .scale { margin-top: 24px; border-top: 1px solid var(--line); }
+  .scale-row { display: grid; grid-template-columns: 120px 220px 1fr; gap: 24px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .scale-row .k { font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--orange-light); }
+  .scale-row .spec { font-family: ui-monospace, Consolas, monospace; font-size: .76rem; color: var(--muted); }
+  .scale-row .sample { color: var(--text); margin: 0; }
+
+  /* ---------- 05 motion ---------- */
+  .motion { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 90px); align-items: start; }
+  .stage { border: 1px solid var(--line); background: #1e1e1e; border-radius: var(--radius); aspect-ratio: 4 / 3; display: grid; place-items: center; position: relative; overflow: hidden; }
+  .stage-inner { text-align: center; }
+  .stage svg { width: min(300px, 70%); display: block; margin: 0 auto 18px; }
+  .stage svg path { fill: none; stroke: var(--orange-light); stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .stage .w { display: block; overflow: hidden; }
+  .stage .w span { display: inline-block; transform: translateY(110%); }
+  .stage .w1 span { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); color: var(--text); letter-spacing: .04em; }
+  .stage .w2 span { font-size: .7rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--orange-light); }
+  .stage.play svg path { animation: draw 2.4s var(--ease) forwards; }
+  .stage.play .w span { animation: rise 1.2s var(--ease) forwards; }
+  .stage.play .w1 span { animation-delay: .5s; }
+  .stage.play .w2 span { animation-delay: .75s; }
+  .replay { background: transparent; position: absolute; right: 14px; bottom: 14px; padding: 10px 16px; font-size: .68rem; }
+  .motion-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .motion-list li { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .motion-list strong { font-weight: 500; }
+  .motion-list p { grid-column: 1; margin: 0; font-size: .88rem; }
+  .motion-list code { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-family: ui-monospace, Consolas, monospace; font-size: .78rem; color: var(--orange-light); }
+  .principle { margin-top: 26px; font-family: var(--serif); font-size: 1.35rem; color: var(--text); font-style: italic; }
+
+  /* ---------- 06 supports ---------- */
+  .cards-flip { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .flip { perspective: 1400px; margin: 0; }
+  .flip-inner { position: relative; aspect-ratio: 85 / 55; transform-style: preserve-3d; transition: transform .9s var(--ease); cursor: pointer; }
+  .flip:hover .flip-inner, .flip.on .flip-inner { transform: rotateY(180deg); }
+  .flip-inner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; backface-visibility: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.5); }
+  .flip-inner img.back { transform: rotateY(180deg); }
+  .flip figcaption { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: .85rem; color: var(--muted); }
+  .hint { font-size: .85rem; color: var(--muted); margin-bottom: 26px; }
+  .mail { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; color: #2c2c2c; }
+  .mail-bar { background: #f7f5f2; padding: 12px 18px; font-size: .8rem; font-weight: 600; color: #555; border-bottom: 1px solid #e6e2dc; }
+  .mail-row { padding: 10px 18px; font-size: .85rem; border-bottom: 1px solid #eeeae4; color: #555; }
+  .mail-row b { color: #2c2c2c; font-weight: 600; margin-right: 8px; }
+  .mail-body { padding: 20px 18px 0; font-size: .92rem; line-height: 1.6; }
+  .mail-body p { margin: 0 0 12px; }
+  .sig-frame { width: 100%; height: 280px; border: 0; background: #fff; display: block; }
   .favs { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 34px; }
   .favs figure { margin: 0; text-align: center; font-size: .75rem; color: var(--muted); }
   .favs img { margin: 0 auto 12px; border-radius: 6px; }
-  .sig-frame { width: 100%; height: 230px; border: 0; background: #fff; border-radius: var(--radius); }
+
   .toast { position: fixed; left: 50%; bottom: 30px; transform: translate(-50%, 20px); background: var(--orange); color: #fff; padding: 12px 20px; border-radius: var(--radius); font-size: .85rem; opacity: 0; transition: opacity .3s, transform .3s; z-index: 300; pointer-events: none; }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
-  @media (max-width: 760px) { .type-specimen, .card-visit { grid-template-columns: 1fr; } }
+
+  @media (max-width: 1000px) {
+    .dp-tiles, .sw-main { grid-template-columns: repeat(2, 1fr); }
+    .sw-small { grid-template-columns: repeat(3, 1fr); }
+    .scale-row { grid-template-columns: 100px 1fr; }
+    .scale-row .sample { grid-column: 1 / -1; }
+  }
+  @media (max-width: 860px) {
+    .dp-hero-grid, .concept, .rules, .type-cards, .motion, .cards-flip { grid-template-columns: 1fr; }
+    .dp-toc { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .dp-tiles, .sw-main, .sw-small, .sizes { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stage svg path { stroke-dashoffset: 0; animation: none !important; }
+    .stage .w span { transform: none; animation: none !important; }
+  }
 </style>
 
 <section class="hero hero-sm">
   {{HERO_LINES}}
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="container">
-    <span class="eyebrow fade-in">Identité visuelle · Décembre 2026</span>
-    <h1 class="split">
-      <span class="line"><span style="animation-delay:.2s">Design</span></span>
-      <span class="line"><span style="animation-delay:.35s"><em>pack</em></span></span>
-    </h1>
-    <p class="lead fade-in" style="animation-delay:.7s">Logos, couleurs, typographies et papeterie d'EGREGORE Conseil. Une coque effilée orange, dont la proue remonte à droite, rappelle la péniche sans la dessiner.</p>
-    <div class="hero-actions fade-in" style="animation-delay:.9s">
-      <a class="btn btn-primary" href="assets/egregore-design-pack.zip" download>Télécharger le pack complet <span class="arrow">↓</span></a>
+    <div class="dp-hero-grid">
+      <div>
+        <span class="eyebrow fade-in">Design pack · v1.0</span>
+        <h1 class="split">
+          <span class="line"><span style="animation-delay:.2s">L'identité EGREGORE,</span></span>
+          <span class="line"><span style="animation-delay:.35s"><em>en un coup d'œil.</em></span></span>
+        </h1>
+        <p class="lead fade-in" style="animation-delay:.7s">Concept, logo, couleurs, typographie, animation et supports : la marque EGREGORE Conseil, cohérente sur écran comme sur papier.</p>
+        <ol class="dp-toc fade-in" style="animation-delay:.9s">
+          <li><a href="#concept"><span>01</span>Concept</a></li>
+          <li><a href="#logo"><span>02</span>Logo</a></li>
+          <li><a href="#couleurs"><span>03</span>Couleurs</a></li>
+          <li><a href="#typographie"><span>04</span>Typographie</a></li>
+          <li><a href="#motion"><span>05</span>Motion</a></li>
+          <li><a href="#supports"><span>06</span>Supports</a></li>
+        </ol>
+      </div>
+      <div class="dp-hero-art fade-in" style="animation-delay:.6s">
+        <img class="big-sym" src="assets/img/logo/egregore-symbole-blanc.svg" alt="" aria-hidden="true">
+        <img class="logo" src="assets/img/logo/egregore-logo-blanc.svg" alt="Logo EGREGORE Conseil">
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section">
+<!-- 01 CONCEPT -->
+<section class="section" id="concept">
   <div class="container">
     <div class="section-head reveal">
       <div>
-        <span class="eyebrow">01 — Logo</span>
-        <h2>Les <em>versions</em></h2>
+        <span class="eyebrow">01 · Concept</span>
+        <h2>La coque, <em>et le cap</em></h2>
+      </div>
+      <p>Une coque effilée orange, dont la proue remonte à droite, rappelle la péniche sans la dessiner. Le nom, lui, reste classique et posé.</p>
+    </div>
+    <div class="concept">
+      <div class="concept-art reveal"><img src="assets/img/logo/egregore-symbole.svg" alt="Symbole EGREGORE : le E et la coque"></div>
+      <ol class="concept-list reveal-stagger">
+        <li><div><h3>Le E : le nom</h3><p>Une capitale à empattements, droite et stable, en Cormorant Garamond : la tradition du conseil.</p></div></li>
+        <li><div><h3>La coque : le cap</h3><p>Un trait effilé qui porte le nom, comme une embarcation porte ce qu'on lui confie.</p></div></li>
+        <li><div><h3>La proue : l'élan</h3><p>Elle remonte à droite, vers l'avenir : le patrimoine se construit et se transmet.</p></div></li>
+        <li><div><h3>L'orange : l'énergie</h3><p>Un seul accent chaud, posé sur l'anthracite et le crème : il signe sans crier.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 02 LOGO -->
+<section class="section section-alt" id="logo">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">02 · Logo</span>
+        <h2>Versions <em>&amp; déclinaisons</em></h2>
       </div>
       <p>« EGREGORE » en Cormorant Garamond 600, « CONSEIL » en Cormorant 500 très espacé, la coque orange, la devise « Architecte de patrimoine » en Inter 500. Le texte est vectorisé : le logo ne dépend d'aucune police.</p>
     </div>
     <div class="dp-tiles reveal-stagger">
       <div class="dp-tile"><div class="dp-art light"><img src="assets/img/logo/egregore-logo.svg" alt="Logo couleur"></div>
-        <div class="dp-meta"><strong>Couleur — fond clair</strong><span class="dp-dl"><a href="assets/img/logo/egregore-logo.svg" download>SVG</a><a href="assets/design-pack/png/egregore-logo.png" download>PNG</a></span></div></div>
+        <div class="dp-meta"><div><strong>Couleur</strong><small>Version de référence, fond clair</small></div><span class="dp-dl"><a href="assets/img/logo/egregore-logo.svg" download>SVG</a><a href="assets/design-pack/png/egregore-logo.png" download>PNG</a></span></div></div>
       <div class="dp-tile"><div class="dp-art dark"><img src="assets/img/logo/egregore-logo-blanc.svg" alt="Logo blanc"></div>
-        <div class="dp-meta"><strong>Blanc — fond sombre</strong><span class="dp-dl"><a href="assets/img/logo/egregore-logo-blanc.svg" download>SVG</a><a href="assets/design-pack/png/egregore-logo-blanc.png" download>PNG</a></span></div></div>
-      <div class="dp-tile"><div class="dp-art light"><img src="assets/img/logo/egregore-logo-mono-noir.svg" alt="Logo monochrome noir"></div>
-        <div class="dp-meta"><strong>Monochrome noir</strong><span class="dp-dl"><a href="assets/img/logo/egregore-logo-mono-noir.svg" download>SVG</a><a href="assets/design-pack/png/egregore-logo-mono-noir.png" download>PNG</a></span></div></div>
-      <div class="dp-tile"><div class="dp-art orange"><img src="assets/img/logo/egregore-logo-mono-blanc.svg" alt="Logo monochrome blanc"></div>
-        <div class="dp-meta"><strong>Monochrome blanc</strong><span class="dp-dl"><a href="assets/img/logo/egregore-logo-mono-blanc.svg" download>SVG</a><a href="assets/design-pack/png/egregore-logo-mono-blanc.png" download>PNG</a></span></div></div>
+        <div class="dp-meta"><div><strong>Négatif</strong><small>Sur fond anthracite</small></div><span class="dp-dl"><a href="assets/img/logo/egregore-logo-blanc.svg" download>SVG</a><a href="assets/design-pack/png/egregore-logo-blanc.png" download>PNG</a></span></div></div>
       <div class="dp-tile"><div class="dp-art cream"><img src="assets/img/logo/egregore-logo-sans-devise.svg" alt="Logo sans devise"></div>
-        <div class="dp-meta"><strong>Sans devise</strong><span class="dp-dl"><a href="assets/img/logo/egregore-logo-sans-devise.svg" download>SVG</a><a href="assets/design-pack/png/egregore-logo-sans-devise.png" download>PNG</a></span></div></div>
+        <div class="dp-meta"><div><strong>Sans devise</strong><small>Petites tailles, fond clair</small></div><span class="dp-dl"><a href="assets/img/logo/egregore-logo-sans-devise.svg" download>SVG</a><a href="assets/design-pack/png/egregore-logo-sans-devise.png" download>PNG</a></span></div></div>
       <div class="dp-tile"><div class="dp-art dark"><img src="assets/img/logo/egregore-logo-sans-devise-blanc.svg" alt="Logo sans devise blanc"></div>
-        <div class="dp-meta"><strong>Sans devise — blanc</strong><span class="dp-dl"><a href="assets/img/logo/egregore-logo-sans-devise-blanc.svg" download>SVG</a><a href="assets/design-pack/png/egregore-logo-sans-devise-blanc.png" download>PNG</a></span></div></div>
+        <div class="dp-meta"><div><strong>Sans devise · négatif</strong><small>Petites tailles, fond sombre</small></div><span class="dp-dl"><a href="assets/img/logo/egregore-logo-sans-devise-blanc.svg" download>SVG</a><a href="assets/design-pack/png/egregore-logo-sans-devise-blanc.png" download>PNG</a></span></div></div>
+      <div class="dp-tile"><div class="dp-art light"><img src="assets/img/logo/egregore-logo-mono-noir.svg" alt="Logo monochrome noir"></div>
+        <div class="dp-meta"><div><strong>Mono noir</strong><small>Impression une couleur</small></div><span class="dp-dl"><a href="assets/img/logo/egregore-logo-mono-noir.svg" download>SVG</a><a href="assets/design-pack/png/egregore-logo-mono-noir.png" download>PNG</a></span></div></div>
+      <div class="dp-tile"><div class="dp-art orange"><img src="assets/img/logo/egregore-logo-mono-blanc.svg" alt="Logo monochrome blanc"></div>
+        <div class="dp-meta"><div><strong>Mono blanc</strong><small>Sur aplat orange ou photo</small></div><span class="dp-dl"><a href="assets/img/logo/egregore-logo-mono-blanc.svg" download>SVG</a><a href="assets/design-pack/png/egregore-logo-mono-blanc.png" download>PNG</a></span></div></div>
       <div class="dp-tile"><div class="dp-art light sym"><img src="assets/img/logo/egregore-symbole.svg" alt="Symbole"></div>
-        <div class="dp-meta"><strong>Symbole</strong><span class="dp-dl"><a href="assets/img/logo/egregore-symbole.svg" download>SVG</a><a href="assets/design-pack/png/egregore-symbole.png" download>PNG</a></span></div></div>
+        <div class="dp-meta"><div><strong>Symbole</strong><small>Tampon, filigrane</small></div><span class="dp-dl"><a href="assets/img/logo/egregore-symbole.svg" download>SVG</a><a href="assets/design-pack/png/egregore-symbole.png" download>PNG</a></span></div></div>
       <div class="dp-tile"><div class="dp-art dark sym"><img src="assets/img/logo/egregore-symbole-blanc.svg" alt="Symbole blanc"></div>
-        <div class="dp-meta"><strong>Symbole — blanc</strong><span class="dp-dl"><a href="assets/img/logo/egregore-symbole-blanc.svg" download>SVG</a><a href="assets/design-pack/png/egregore-symbole-blanc.png" download>PNG</a></span></div></div>
+        <div class="dp-meta"><div><strong>Symbole · négatif</strong><small>Sur fond anthracite</small></div><span class="dp-dl"><a href="assets/img/logo/egregore-symbole-blanc.svg" download>SVG</a><a href="assets/design-pack/png/egregore-symbole-blanc.png" download>PNG</a></span></div></div>
       <div class="dp-tile"><div class="dp-art light sym"><img src="assets/img/logo/egregore-symbole-carre-anthracite.svg" alt="Symbole carré anthracite"></div>
-        <div class="dp-meta"><strong>Symbole carré — avatar</strong><span class="dp-dl"><a href="assets/img/logo/egregore-symbole-carre-anthracite.svg" download>SVG</a><a href="assets/design-pack/png/egregore-symbole-carre-anthracite.png" download>PNG</a></span></div></div>
+        <div class="dp-meta"><div><strong>Symbole carré</strong><small>Favicon, avatar LinkedIn</small></div><span class="dp-dl"><a href="assets/img/logo/egregore-symbole-carre-anthracite.svg" download>SVG</a><a href="assets/design-pack/png/egregore-symbole-carre-anthracite.png" download>PNG</a></span></div></div>
     </div>
-  </div>
-</section>
 
-<section class="section section-alt">
-  <div class="container">
-    <div class="split-block top">
+    <div class="rules">
       <div class="reveal">
-        <span class="eyebrow">Règles d'usage</span>
-        <h2>Respecter <em>le logo</em></h2>
-        <p class="lead">Unité x = hauteur du « E » de CONSEIL. Zone de protection : 2 x tout autour du logo.</p>
+        <h3 class="dp-h3">Zone de protection &amp; tailles minimales</h3>
+        <p>Unité x = hauteur du « E » de CONSEIL. Zone de protection : 2 x tout autour du logo. Fond clair : version couleur ; fond anthracite : version négative ; en une couleur : noir ou blanc.</p>
+        <div class="sizes">
+          <div><strong>Avec devise</strong><span>35 mm · 140 px</span></div>
+          <div><strong>Sans devise</strong><span>En dessous de 35 mm</span></div>
+          <div><strong>Symbole seul</strong><span>16 px (favicon)</span></div>
+        </div>
       </div>
-      <div class="panel reveal">
-        <ul class="list-check">
-          <li><strong>Taille minimale :</strong> 140 px de large à l'écran, 35 mm à l'impression avec la devise. En dessous, la version sans devise, puis le symbole.</li>
-          <li><strong>Fond clair :</strong> version couleur. <strong>Fond anthracite :</strong> version blanche. <strong>En une couleur :</strong> noir ou blanc.</li>
-          <li><strong>Devise :</strong> « Architecte <em>de</em> patrimoine », jamais « du patrimoine », titre réservé aux architectes des monuments anciens.</li>
-          <li><strong>Interdits :</strong> changer la couleur de la coque, la séparer du nom, la retourner, déformer l'ensemble, ajouter une ombre ou un contour, recomposer le nom dans une autre police.</li>
+      <div class="reveal">
+        <h3 class="dp-h3">À ne pas faire</h3>
+        <ul class="dont">
+          <li>Changer la couleur de la coque ou la séparer du nom.</li>
+          <li>Retourner, déformer ou étirer le logo.</li>
+          <li>Ajouter une ombre, un contour ou un effet.</li>
+          <li>Recomposer le nom dans une autre police.</li>
+          <li>Écrire « Architecte <em>du</em> patrimoine » : la devise est « Architecte <em>de</em> patrimoine », le premier titre étant réservé aux architectes des monuments anciens.</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section">
+<!-- 03 COULEURS -->
+<section class="section" id="couleurs">
   <div class="container">
     <div class="section-head reveal">
       <div>
-        <span class="eyebrow">02 — Couleurs</span>
+        <span class="eyebrow">03 · Couleurs</span>
         <h2>Un seul <em>accent</em></h2>
       </div>
-      <p>Une palette chaude et contrastée : l'orange sur des fonds blanc, crème et anthracite. Cliquez sur une couleur pour copier son code.</p>
+      <p>Une palette chaude et contrastée : l'orange sur des fonds anthracite, crème et blanc. Cliquez sur une couleur pour copier son code. Les valeurs CMJN sont indicatives : à valider sur épreuve chez l'imprimeur.</p>
     </div>
-    <div class="swatches reveal-stagger">
-      <button class="swatch" data-hex="#E8711A"><div class="chip" style="background:#E8711A"></div><div class="info"><div class="name">Orange</div><div class="hex">#E8711A</div><div class="use">Accent : boutons, mot en avant, liens, coque du logo.</div></div></button>
-      <button class="swatch" data-hex="#C45D0F"><div class="chip" style="background:#C45D0F"></div><div class="info"><div class="name">Orange foncé</div><div class="hex">#C45D0F</div><div class="use">Survol des boutons et des liens.</div></div></button>
-      <button class="swatch" data-hex="#F5A45A"><div class="chip" style="background:#F5A45A"></div><div class="info"><div class="name">Orange clair</div><div class="hex">#F5A45A</div><div class="use">Accents et coque sur fond anthracite.</div></div></button>
-      <button class="swatch" data-hex="#B35509"><div class="chip" style="background:#B35509"></div><div class="info"><div class="name">Orange texte</div><div class="hex">#B35509</div><div class="use">Texte orange sur fond clair (contraste lisible).</div></div></button>
-      <button class="swatch" data-hex="#1E1E1E"><div class="chip" style="background:#1E1E1E;border-bottom:1px solid var(--line)"></div><div class="info"><div class="name">Anthracite</div><div class="hex">#1E1E1E</div><div class="use">Hero, bandeaux, pied de page, titres.</div></div></button>
-      <button class="swatch" data-hex="#2C2C2C"><div class="chip" style="background:#2C2C2C"></div><div class="info"><div class="name">Gris foncé</div><div class="hex">#2C2C2C</div><div class="use">Texte courant sur fond clair.</div></div></button>
+    <div class="sw-main reveal-stagger">
+      <button class="swatch" data-hex="#E8711A"><div class="chip" style="background:#E8711A"><span class="role">Accent</span></div><div class="info"><div class="name">Orange</div><div class="hex">#E8711A</div><div class="codes">RVB 232 113 26<br>CMJN 0 51 89 9</div><div class="use">Boutons, mot en avant, coque du logo · 5,4:1 sur anthracite.</div></div></button>
+      <button class="swatch" data-hex="#1E1E1E"><div class="chip" style="background:#1E1E1E;border-bottom:1px solid var(--line)"><span class="role">Primaire</span></div><div class="info"><div class="name">Anthracite</div><div class="hex">#1E1E1E</div><div class="codes">RVB 30 30 30<br>CMJN 0 0 0 88</div><div class="use">Hero, bandeaux, pied de page, titres · 16,7:1 sur blanc.</div></div></button>
+      <button class="swatch" data-hex="#F7F5F2"><div class="chip" style="background:#F7F5F2"><span class="role">Fond</span></div><div class="info"><div class="name">Crème</div><div class="hex">#F7F5F2</div><div class="codes">RVB 247 245 242<br>CMJN 0 1 2 3</div><div class="use">Fonds clairs, sections alternées.</div></div></button>
+      <button class="swatch" data-hex="#FFFFFF"><div class="chip" style="background:#FFFFFF"><span class="role">Fond</span></div><div class="info"><div class="name">Blanc</div><div class="hex">#FFFFFF</div><div class="codes">RVB 255 255 255<br>CMJN 0 0 0 0</div><div class="use">Fond de page, texte et logo sur anthracite.</div></div></button>
+    </div>
+    <div class="sw-small reveal-stagger">
+      <button class="swatch" data-hex="#F5A45A"><div class="chip" style="background:#F5A45A"></div><div class="info"><div class="name">Orange clair</div><div class="hex">#F5A45A</div><div class="use">Accents sur anthracite.</div></div></button>
+      <button class="swatch" data-hex="#C45D0F"><div class="chip" style="background:#C45D0F"></div><div class="info"><div class="name">Orange foncé</div><div class="hex">#C45D0F</div><div class="use">Survol des boutons.</div></div></button>
+      <button class="swatch" data-hex="#B35509"><div class="chip" style="background:#B35509"></div><div class="info"><div class="name">Orange texte</div><div class="hex">#B35509</div><div class="use">Orange sur fond clair · 5:1.</div></div></button>
+      <button class="swatch" data-hex="#2C2C2C"><div class="chip" style="background:#2C2C2C"></div><div class="info"><div class="name">Gris foncé</div><div class="hex">#2C2C2C</div><div class="use">Texte courant sur clair.</div></div></button>
       <button class="swatch" data-hex="#555555"><div class="chip" style="background:#555555"></div><div class="info"><div class="name">Gris moyen</div><div class="hex">#555555</div><div class="use">Texte secondaire.</div></div></button>
-      <button class="swatch" data-hex="#F7F5F2"><div class="chip" style="background:#F7F5F2"></div><div class="info"><div class="name">Crème</div><div class="hex">#F7F5F2</div><div class="use">Fonds clairs, sections alternées.</div></div></button>
-      <button class="swatch" data-hex="#FFFFFF"><div class="chip" style="background:#FFFFFF"></div><div class="info"><div class="name">Blanc</div><div class="hex">#FFFFFF</div><div class="use">Fond de page, texte et logo sur anthracite.</div></div></button>
+    </div>
+    <div class="ratio reveal" aria-label="Proportions d'usage des couleurs">
+      <div style="flex:50;background:#1E1E1E;color:#ebe7e1">Anthracite 50 %</div>
+      <div style="flex:30;background:#F7F5F2;color:#2c2c2c">Crème / blanc 30 %</div>
+      <div style="flex:12;background:#555555;color:#fff">Gris 12 %</div>
+      <div style="flex:8;background:#E8711A;color:#fff">Orange 8 %</div>
+    </div>
+    <p class="ratio-note">Proportions d'usage : l'orange reste un accent, 8 % de la surface au maximum.</p>
+  </div>
+</section>
+
+<!-- 04 TYPOGRAPHIE -->
+<section class="section section-alt" id="typographie">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">04 · Typographie</span>
+        <h2>Deux familles, <em>gratuites</em></h2>
+      </div>
+      <p>Deux Google Fonts, disponibles sous le même nom dans Google Docs, Slides et Microsoft 365.</p>
+    </div>
+    <div class="type-cards reveal-stagger">
+      <div class="type-card">
+        <div class="lab">Titres · Cormorant Garamond</div>
+        <div class="glyph" style="font-family:var(--serif)">Aa</div>
+        <div class="weights">Medium 500 · SemiBold 600 · Bold 700 · <em>Italique</em> pour le mot en avant</div>
+      </div>
+      <div class="type-card">
+        <div class="lab">Texte, boutons &amp; chiffres · Inter</div>
+        <div class="glyph" style="font-family:var(--sans);font-weight:300;letter-spacing:-.03em">1 284 €</div>
+        <div class="weights">Regular 400 · Medium 500 · SemiBold 600</div>
+      </div>
+    </div>
+    <div class="scale reveal">
+      <div class="scale-row"><span class="k">Display</span><span class="spec">Cormorant 600 · 90/1.08</span><p class="sample" style="font-family:var(--serif);font-weight:600;font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.08">Architecte de <em style="color:var(--orange-light);font-weight:500">patrimoine</em></p></div>
+      <div class="scale-row"><span class="k">H2</span><span class="spec">Cormorant 600 · 54/1.08</span><p class="sample" style="font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.08">Transmettre en sérénité</p></div>
+      <div class="scale-row"><span class="k">H3</span><span class="spec">Cormorant 700 · 28/1.08</span><p class="sample" style="font-family:var(--serif);font-weight:700;font-size:1.75rem;line-height:1.08">Un conseil indépendant</p></div>
+      <div class="scale-row"><span class="k">Surtitre</span><span class="spec">Inter 600 · 11.5 · +22 % · MAJ</span><p class="sample"><span class="eyebrow" style="margin:0">Gestion de patrimoine</span></p></div>
+      <div class="scale-row"><span class="k">Bouton</span><span class="spec">Inter 600 · 12.5 · +16 % · MAJ</span><p class="sample"><span class="btn btn-primary" style="pointer-events:none">Prendre rendez-vous <span class="arrow">→</span></span></p></div>
+      <div class="scale-row"><span class="k">Corps</span><span class="spec">Inter 400 · 16/1.7</span><p class="sample" style="color:var(--text-soft)">Un conseil objectif, indépendant de tout réseau et de tout produit, guidé par votre seul intérêt.</p></div>
     </div>
   </div>
 </section>
 
-<section class="section section-alt">
+<!-- 05 MOTION -->
+<section class="section" id="motion">
   <div class="container">
     <div class="section-head reveal">
       <div>
-        <span class="eyebrow">03 — Typographies</span>
-        <h2>Deux <em>familles</em></h2>
+        <span class="eyebrow">05 · Motion</span>
+        <h2>La coque <em>qui se trace</em></h2>
       </div>
-      <p>Deux Google Fonts, disponibles sous le même nom dans Google Docs et Slides.</p>
+      <p>Des mouvements lents et amortis, jamais brusques : la page se dévoile comme un trait de plume.</p>
     </div>
-    <div class="type-specimen reveal">
-      <div class="label">Titres<strong>Cormorant Garamond</strong>600 pour h1 et h2, 700 pour les titres de carte</div>
-      <div class="spec-serif">Architecte de <em>patrimoine</em><br><span style="font-size:.5em;color:var(--text-soft)">Aa Bb Cc — 0123456789 — € &amp; ?</span></div>
-    </div>
-    <div class="type-specimen reveal">
-      <div class="label">Texte, boutons, surtitres<strong>Inter</strong>400 texte, 600 boutons et surtitres (capitales espacées 0,18 em)</div>
-      <div>
-        <p class="spec-sans">Un conseil objectif, indépendant de tout réseau et de tout produit, guidé par votre seul intérêt.</p>
-        <span class="eyebrow" style="margin:0">Surtitre en capitales</span>
+    <div class="motion">
+      <div class="stage reveal" id="stage">
+        <div class="stage-inner" aria-hidden="true">
+          <svg viewBox="0 0 400 60"><path pathLength="1" d="M8 22 Q210 34 392 8 C370 56 120 58 8 22 Z"/></svg>
+          <span class="w w1"><span>EGREGORE</span></span>
+          <span class="w w2"><span>Architecte de patrimoine</span></span>
+        </div>
+        <button class="btn btn-ghost replay" type="button" id="replay">↻ Rejouer</button>
+      </div>
+      <div class="reveal">
+        <ul class="motion-list">
+          <li><strong>Tracé de la coque</strong><p>Lignes du hero et coque, dessinées d'un trait.</p><code>2,4 – 2,8 s</code></li>
+          <li><strong>Titres ligne à ligne</strong><p>Chaque ligne monte depuis un masque, décalage 150 ms.</p><code>1,2 s</code></li>
+          <li><strong>Apparition au défilement</strong><p>Fondu et montée de 34 px, cascade de 80 ms.</p><code>1,1 s</code></li>
+          <li><strong>Survol</strong><p>Boutons remplis de gauche à droite, flèche +5 px.</p><code>400 – 500 ms</code></li>
+          <li><strong>Chiffres clés</strong><p>Compteurs depuis 0, ralentis en fin de course.</p><code>1,8 s</code></li>
+          <li><strong>Courbe de référence</strong><p>Toutes les transitions.</p><code>cubic-bezier(.22,1,.36,1)</code></li>
+        </ul>
+        <p class="principle">Principe : tout mouvement monte ou avance vers la droite, comme la proue.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section">
+<!-- 06 SUPPORTS -->
+<section class="section section-alt" id="supports">
   <div class="container">
     <div class="section-head reveal">
       <div>
-        <span class="eyebrow">04 — Papeterie</span>
-        <h2>Carte de <em>visite</em></h2>
+        <span class="eyebrow">06 · Supports</span>
+        <h2>La marque <em>en situation</em></h2>
       </div>
-      <p>Format 85 × 55 mm. Les PDF intègrent 3 mm de fond perdu pour l'imprimeur.</p>
+      <p>Papeterie, signature e-mail et favicons, prêts à l'emploi.</p>
     </div>
-    <div class="card-visit reveal-stagger">
-      <figure>
-        <img src="assets/design-pack/papeterie/carte-visite-recto.png" alt="Carte de visite, recto" loading="lazy">
+
+    <h3 class="dp-h3" style="margin-top:0">Papeterie</h3>
+    <p class="hint">Carte de visite 85 × 55 mm, PDF avec 3 mm de fond perdu. Survolez ou touchez une carte pour la retourner.</p>
+    <div class="cards-flip reveal-stagger">
+      <figure class="flip">
+        <div class="flip-inner">
+          <img src="assets/design-pack/papeterie/carte-visite-recto.png" alt="Carte de visite, recto" loading="lazy">
+          <img class="back" src="assets/design-pack/papeterie/carte-visite-verso.png" alt="Carte de visite, verso" loading="lazy">
+        </div>
         <figcaption>Recto <span class="dp-dl"><a href="assets/design-pack/papeterie/carte-visite-recto.pdf" download>PDF</a><a href="assets/design-pack/papeterie/carte-visite-recto.svg" download>SVG</a><a href="assets/design-pack/papeterie/carte-visite-recto.png" download>PNG</a></span></figcaption>
       </figure>
-      <figure>
-        <img src="assets/design-pack/papeterie/carte-visite-verso.png" alt="Carte de visite, verso" loading="lazy">
+      <figure class="flip">
+        <div class="flip-inner">
+          <img src="assets/design-pack/papeterie/carte-visite-verso.png" alt="Carte de visite, verso" loading="lazy">
+          <img class="back" src="assets/design-pack/papeterie/carte-visite-recto.png" alt="Carte de visite, recto" loading="lazy">
+        </div>
         <figcaption>Verso <span class="dp-dl"><a href="assets/design-pack/papeterie/carte-visite-verso.pdf" download>PDF</a><a href="assets/design-pack/papeterie/carte-visite-verso.svg" download>SVG</a><a href="assets/design-pack/papeterie/carte-visite-verso.png" download>PNG</a></span></figcaption>
       </figure>
     </div>
-  </div>
-</section>
 
-<section class="section section-alt">
-  <div class="container">
-    <div class="split-block top">
+    <div class="split-block top" style="margin-top:20px">
       <div class="reveal">
-        <span class="eyebrow">05 — Signature e-mail</span>
-        <h2>Signature <em>e-mail</em></h2>
-        <p class="lead">Une signature HTML compatible avec les messageries courantes, et son logo au format adapté (360 px).</p>
-        <div class="dp-dl" style="margin-top:10px"><a href="assets/design-pack/signature-egregore.html" download>HTML</a><a href="assets/design-pack/png/egregore-logo-signature-360.png" download>Logo signature</a></div>
-      </div>
-      <div class="reveal">
-        <iframe class="sig-frame" src="assets/design-pack/signature-egregore.html" title="Aperçu de la signature e-mail" loading="lazy"></iframe>
-      </div>
-    </div>
-  </div>
-</section>
+        <h3 class="dp-h3">Signature e-mail</h3>
+        <p>Une signature HTML compatible avec Gmail, Outlook et Apple Mail, et son logo au format adapté (360 px).</p>
+        <div class="dp-dl"><a href="assets/design-pack/signature-egregore.html" download>HTML</a><a href="assets/design-pack/png/egregore-logo-signature-360.png" download>Logo signature</a></div>
 
-<section class="section">
-  <div class="container">
-    <div class="split-block">
-      <div class="reveal">
-        <span class="eyebrow">06 — Favicons</span>
-        <h2>Le symbole <em>en petit</em></h2>
-        <p>Symbole carré anthracite : favicon du site et avatar LinkedIn.</p>
+        <h3 class="dp-h3">Favicons</h3>
+        <p>Symbole carré anthracite : favicon du site et avatar des réseaux.</p>
+        <div class="favs" style="margin-bottom:26px">
+          <figure><img src="assets/design-pack/favicon/egregore-favicon-512.png" width="96" height="96" alt="">512 px</figure>
+          <figure><img src="assets/design-pack/favicon/egregore-favicon-192.png" width="64" height="64" alt="">192 px</figure>
+          <figure><img src="assets/design-pack/favicon/egregore-favicon-180.png" width="48" height="48" alt="">180 px</figure>
+          <figure><img src="assets/design-pack/favicon/egregore-favicon-32.png" width="32" height="32" alt="">32 px</figure>
+        </div>
         <div class="dp-dl"><a href="assets/design-pack/favicon/favicon.svg" download>SVG</a><a href="assets/design-pack/favicon/favicon.ico" download>ICO</a><a href="assets/design-pack/favicon/egregore-favicon-512.png" download>PNG 512</a></div>
       </div>
-      <div class="favs reveal-stagger">
-        <figure><img src="assets/design-pack/favicon/egregore-favicon-512.png" width="128" height="128" alt="">512 px</figure>
-        <figure><img src="assets/design-pack/favicon/egregore-favicon-192.png" width="96" height="96" alt="">192 px</figure>
-        <figure><img src="assets/design-pack/favicon/egregore-favicon-180.png" width="64" height="64" alt="">180 px</figure>
-        <figure><img src="assets/design-pack/favicon/egregore-favicon-32.png" width="32" height="32" alt="">32 px</figure>
+      <div class="mail reveal" style="margin-top:80px">
+        <div class="mail-bar">Nouveau message</div>
+        <div class="mail-row"><b>À</b>client@exemple.fr</div>
+        <div class="mail-row"><b>Objet</b>Votre bilan patrimonial</div>
+        <div class="mail-body">
+          <p>Bonjour,</p>
+          <p>Je vous remercie pour notre échange. Vous trouverez ci-joint la synthèse de votre bilan patrimonial ; je reste à votre disposition pour en parler.</p>
+          <p>Bien cordialement,</p>
+        </div>
+        <iframe class="sig-frame" src="assets/design-pack/signature-egregore.html" title="Aperçu de la signature e-mail" loading="lazy"></iframe>
       </div>
     </div>
   </div>
@@ -222,14 +420,30 @@
 
 <div class="toast" role="status" aria-live="polite"></div>
 <script>
-  document.querySelectorAll(".swatch").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var hex = b.dataset.hex, t = document.querySelector(".toast");
-      (navigator.clipboard ? navigator.clipboard.writeText(hex) : Promise.reject()).then(function () {
-        t.textContent = hex + " copié";
-      }, function () { t.textContent = hex; });
-      t.classList.add("show");
-      clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("show"); }, 1600);
+  (function () {
+    var t = document.querySelector(".toast");
+    document.querySelectorAll(".swatch").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var hex = b.dataset.hex;
+        (navigator.clipboard ? navigator.clipboard.writeText(hex) : Promise.reject()).then(function () {
+          t.textContent = hex + " copié";
+        }, function () { t.textContent = hex; });
+        t.classList.add("show");
+        clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("show"); }, 1600);
+      });
     });
-  });
+
+    // cartes de visite : retournement au toucher
+    document.querySelectorAll(".flip-inner").forEach(function (c) {
+      c.addEventListener("click", function () { c.parentNode.classList.toggle("on"); });
+    });
+
+    // démo motion : joue à l'apparition, rejoue au clic
+    var stage = document.getElementById("stage");
+    function play() { stage.classList.remove("play"); void stage.offsetWidth; stage.classList.add("play"); }
+    document.getElementById("replay").addEventListener("click", play);
+    new IntersectionObserver(function (en, o) {
+      if (en[0].isIntersecting) { play(); o.disconnect(); }
+    }, { threshold: 0.4 }).observe(stage);
+  })();
 </script>
