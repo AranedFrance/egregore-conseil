@@ -116,6 +116,21 @@
   .mail-body { padding: 20px 18px 0; font-size: .92rem; line-height: 1.6; }
   .mail-body p { margin: 0 0 12px; }
   .sig-frame { width: 100%; height: 280px; border: 0; background: #fff; display: block; }
+  .flip figcaption .cap { display: block; color: var(--text); font-weight: 500; font-size: .92rem; }
+  .sig-tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line-strong); border-radius: 999px; margin: 4px 0 18px; }
+  .sig-tabs button { font: 600 .8rem var(--sans); color: var(--text-soft); background: none; border: 0; border-radius: 999px; padding: 9px 15px; cursor: pointer; }
+  .sig-tabs button.on { background: var(--orange); color: #fff; }
+  .sig-tabs button:focus-visible { outline: 2px solid var(--orange-light); outline-offset: 2px; }
+  .guide-title { font-family: var(--sans); font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--orange-light); margin: 34px 0 10px; }
+  .guide details { border-top: 1px solid var(--line); }
+  .guide details:last-child { border-bottom: 1px solid var(--line); }
+  .guide summary { cursor: pointer; padding: 14px 0; color: var(--text); font-weight: 500; list-style: none; display: flex; justify-content: space-between; }
+  .guide summary::-webkit-details-marker { display: none; }
+  .guide summary::after { content: "+"; color: var(--orange-light); font-size: 1.2rem; line-height: 1; transition: transform .3s; }
+  .guide details[open] summary::after { transform: rotate(45deg); }
+  .guide ol { margin: 0 0 16px; padding-left: 1.2em; font-size: .9rem; }
+  .guide li { margin-bottom: 6px; }
+  .guide kbd { font: 600 .74rem ui-monospace, Consolas, monospace; border: 1px solid var(--line-strong); border-radius: 3px; padding: 1px 5px; color: var(--text); }
   .favs { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 34px; }
   .favs figure { margin: 0; text-align: center; font-size: .75rem; color: var(--muted); }
   .favs img { margin: 0 auto 12px; border-radius: 6px; }
@@ -444,23 +459,24 @@
     </div>
 
     <h3 class="dp-h3">Papeterie</h3>
-    <p class="hint">Carte de visite 85 × 55 mm, PDF avec 3 mm de fond perdu. Survolez ou touchez une carte pour la retourner.</p>
+    <p class="hint">Carte de visite 85 × 55 mm, PDF avec 3 mm de fond perdu. Une carte nominative et un modèle vierge pour les futurs collaborateurs. Survolez ou touchez une carte pour la retourner.</p>
     <div class="cards-flip reveal-stagger">
       <figure class="flip">
         <div class="flip-inner">
           <img src="assets/design-pack/papeterie/carte-visite-recto.png" alt="Carte de visite, recto" loading="lazy">
-          <img class="back" src="assets/design-pack/papeterie/carte-visite-verso.png" alt="Carte de visite, verso" loading="lazy">
+          <img class="back" src="assets/design-pack/papeterie/carte-visite-verso.png" alt="Carte de visite d'Emmanuel Sonntag, verso" loading="lazy">
         </div>
-        <figcaption>Recto <span class="dp-dl"><a href="assets/design-pack/papeterie/carte-visite-recto.pdf" download>PDF</a><a href="assets/design-pack/papeterie/carte-visite-recto.svg" download>SVG</a><a href="assets/design-pack/papeterie/carte-visite-recto.png" download>PNG</a></span></figcaption>
+        <figcaption><span><strong class="cap">Emmanuel Sonntag</strong>Recto et verso</span> <span class="dp-dl"><a href="assets/design-pack/papeterie/carte-visite-recto.pdf" download>PDF recto</a><a href="assets/design-pack/papeterie/carte-visite-verso.pdf" download>PDF verso</a><a href="assets/design-pack/papeterie/carte-visite-verso.svg" download>SVG verso</a></span></figcaption>
       </figure>
       <figure class="flip">
         <div class="flip-inner">
-          <img src="assets/design-pack/papeterie/carte-visite-verso.png" alt="Carte de visite, verso" loading="lazy">
-          <img class="back" src="assets/design-pack/papeterie/carte-visite-recto.png" alt="Carte de visite, recto" loading="lazy">
+          <img src="assets/design-pack/papeterie/carte-visite-recto.png" alt="Carte de visite, recto" loading="lazy">
+          <img class="back" src="assets/design-pack/papeterie/carte-visite-modele-verso.png" alt="Carte de visite vierge, verso : Prénom NOM, Fonction" loading="lazy">
         </div>
-        <figcaption>Verso <span class="dp-dl"><a href="assets/design-pack/papeterie/carte-visite-verso.pdf" download>PDF</a><a href="assets/design-pack/papeterie/carte-visite-verso.svg" download>SVG</a><a href="assets/design-pack/papeterie/carte-visite-verso.png" download>PNG</a></span></figcaption>
+        <figcaption><span><strong class="cap">Modèle vierge</strong>Prénom NOM, Fonction</span> <span class="dp-dl"><a href="assets/design-pack/papeterie/carte-visite-recto.pdf" download>PDF recto</a><a href="assets/design-pack/papeterie/carte-visite-modele-verso.pdf" download>PDF verso</a><a href="assets/design-pack/papeterie/carte-visite-modele-verso.svg" download>SVG verso</a></span></figcaption>
       </figure>
     </div>
+    <p class="hint" style="margin-top:14px">Le recto est commun aux deux cartes. Pour un nouveau collaborateur, l'imprimeur remplace « Prénom NOM », « Fonction » et l'e-mail dans le SVG du verso.</p>
 
     <p class="hint" style="margin:48px 0 22px">Tampons une encre, en orange foncé. Texte vectorisé : ils ne dépendent d'aucune police.</p>
     <div class="stamps reveal-stagger">
@@ -473,18 +489,38 @@
     <div class="split-block top" style="margin-top:20px">
       <div class="reveal">
         <h3 class="dp-h3">Signature e-mail</h3>
-        <p>Une signature HTML compatible avec Gmail, Outlook et Apple Mail, et son logo au format adapté (360 px).</p>
-        <div class="dp-dl"><a href="assets/design-pack/signature-egregore.html" download>HTML</a><a href="assets/design-pack/png/egregore-logo-signature-360.png" download>Logo signature</a></div>
-
-        <h3 class="dp-h3">Favicons</h3>
-        <p>Symbole carré anthracite : favicon du site et avatar des réseaux.</p>
-        <div class="favs" style="margin-bottom:26px">
-          <figure><img src="assets/design-pack/favicon/egregore-favicon-512.png" width="96" height="96" alt="">512 px</figure>
-          <figure><img src="assets/design-pack/favicon/egregore-favicon-192.png" width="64" height="64" alt="">192 px</figure>
-          <figure><img src="assets/design-pack/favicon/egregore-favicon-180.png" width="48" height="48" alt="">180 px</figure>
-          <figure><img src="assets/design-pack/favicon/egregore-favicon-32.png" width="32" height="32" alt="">32 px</figure>
+        <p>Une signature HTML compatible avec Gmail, Outlook et Apple Mail, en deux versions : celle d'Emmanuel Sonntag et un modèle vierge à compléter.</p>
+        <div class="sig-tabs" role="group" aria-label="Version de la signature">
+          <button type="button" class="on" aria-pressed="true" data-src="assets/design-pack/signature-egregore.html">Emmanuel Sonntag</button>
+          <button type="button" aria-pressed="false" data-src="assets/design-pack/signature-egregore-modele.html">Modèle vierge</button>
         </div>
-        <div class="dp-dl"><a href="assets/design-pack/favicon/favicon.svg" download>SVG</a><a href="assets/design-pack/favicon/favicon.ico" download>ICO</a><a href="assets/design-pack/favicon/egregore-favicon-512.png" download>PNG 512</a></div>
+        <div class="dp-dl"><a href="assets/design-pack/signature-egregore.html" download>HTML Emmanuel Sonntag</a><a href="assets/design-pack/signature-egregore-modele.html" download>HTML modèle</a><a href="assets/design-pack/guide-signature-egregore.html" download>Guide</a><a href="assets/design-pack/png/egregore-logo-signature-360.png" download>Logo</a></div>
+
+        <h4 class="guide-title">Installer la signature, pas à pas</h4>
+        <div class="guide">
+          <details open><summary>Préparer la signature</summary><ol>
+            <li>Ouvrez le fichier HTML dans Chrome, Edge ou Safari.</li>
+            <li>Tout sélectionner (<kbd>Ctrl</kbd> + <kbd>A</kbd>, ou <kbd>⌘</kbd> + <kbd>A</kbd> sur Mac), puis copier (<kbd>Ctrl</kbd> + <kbd>C</kbd>).</li>
+            <li>Modèle vierge : une fois collé dans la messagerie, remplacez le nom, la fonction, le téléphone et l'e-mail.</li></ol></details>
+          <details><summary>Gmail</summary><ol>
+            <li>Roue dentée en haut à droite › <strong>Voir tous les paramètres</strong>.</li>
+            <li>Onglet <strong>Général</strong>, rubrique <strong>Signature</strong> › <strong>Créer</strong>, puis collez.</li>
+            <li>Choisissez-la pour les nouveaux e-mails et les réponses.</li>
+            <li>En bas de la page : <strong>Enregistrer les modifications</strong>.</li></ol></details>
+          <details><summary>Outlook : nouvel Outlook et web</summary><ol>
+            <li><strong>Paramètres</strong> › <strong>Comptes</strong> › <strong>Signatures</strong>.</li>
+            <li><strong>Nouvelle signature</strong> : nommez-la et collez.</li>
+            <li>Choisissez-la par défaut pour les nouveaux messages et les réponses, puis <strong>Enregistrer</strong>.</li></ol></details>
+          <details><summary>Outlook classique pour Windows</summary><ol>
+            <li><strong>Fichier</strong> › <strong>Options</strong> › <strong>Courrier</strong> › <strong>Signatures…</strong></li>
+            <li><strong>Nouveau</strong>, nommez-la, puis collez dans la zone de modification.</li>
+            <li>Choisissez-la pour les nouveaux messages et les réponses, puis <strong>OK</strong>.</li></ol></details>
+          <details><summary>Apple Mail</summary><ol>
+            <li>Copiez la signature depuis <strong>Safari</strong>.</li>
+            <li><strong>Mail</strong> › <strong>Réglages</strong> › <strong>Signatures</strong>, choisissez le compte, puis <strong>+</strong>.</li>
+            <li>Décochez <strong>Toujours utiliser ma police par défaut</strong>, puis collez. L'enregistrement est automatique.</li></ol></details>
+        </div>
+        <p class="office-note">Le logo est une image en ligne : il s'affiche dès que la messagerie autorise les images. Envoyez-vous un message de test.</p>
       </div>
       <div class="mail reveal" style="margin-top:80px">
         <div class="mail-bar">Nouveau message</div>
@@ -495,7 +531,21 @@
           <p>Je vous remercie pour notre échange. Vous trouverez ci-joint la synthèse de votre bilan patrimonial ; je reste à votre disposition pour en parler.</p>
           <p>Bien cordialement,</p>
         </div>
-        <iframe class="sig-frame" src="assets/design-pack/signature-egregore.html" title="Aperçu de la signature e-mail" loading="lazy"></iframe>
+        <iframe class="sig-frame" id="sig-frame" src="assets/design-pack/signature-egregore.html" title="Aperçu de la signature e-mail" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <div class="split-block" style="margin-top:20px">
+      <div class="reveal">
+        <h3 class="dp-h3">Favicons</h3>
+        <p>Symbole carré anthracite : favicon du site et avatar des réseaux.</p>
+        <div class="dp-dl"><a href="assets/design-pack/favicon/favicon.svg" download>SVG</a><a href="assets/design-pack/favicon/favicon.ico" download>ICO</a><a href="assets/design-pack/favicon/egregore-favicon-512.png" download>PNG 512</a></div>
+      </div>
+      <div class="favs reveal-stagger" style="margin-top:80px">
+        <figure><img src="assets/design-pack/favicon/egregore-favicon-512.png" width="96" height="96" alt="">512 px</figure>
+        <figure><img src="assets/design-pack/favicon/egregore-favicon-192.png" width="64" height="64" alt="">192 px</figure>
+        <figure><img src="assets/design-pack/favicon/egregore-favicon-180.png" width="48" height="48" alt="">180 px</figure>
+        <figure><img src="assets/design-pack/favicon/egregore-favicon-32.png" width="32" height="32" alt="">32 px</figure>
       </div>
     </div>
   </div>
@@ -591,6 +641,14 @@
     });
     lb.querySelector(".close").addEventListener("click", function () { lb.close(); });
     lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+
+    // signature : version affichée
+    document.querySelectorAll(".sig-tabs button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll(".sig-tabs button").forEach(function (o) { var on = o === b; o.classList.toggle("on", on); o.setAttribute("aria-pressed", on); });
+        document.getElementById("sig-frame").src = b.dataset.src;
+      });
+    });
 
     // démo motion : joue à l'apparition, rejoue au clic
     var stage = document.getElementById("stage");
