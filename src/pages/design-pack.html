@@ -120,6 +120,45 @@
   .favs figure { margin: 0; text-align: center; font-size: .75rem; color: var(--muted); }
   .favs img { margin: 0 auto 12px; border-radius: 6px; }
 
+  .office { display: grid; grid-template-columns: 340px 1fr; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 30px; }
+  .office-side { padding: clamp(26px, 3vw, 40px); border-right: 1px solid var(--line); background: var(--bg); }
+  .office-ico { width: 46px; height: 46px; border-radius: var(--radius); border: 1px solid var(--line-strong); display: grid; place-items: center; color: var(--orange-light); margin-bottom: 22px; }
+  .office-side h3 { margin-bottom: 14px; }
+  .office-side p { font-size: .92rem; }
+  .office-tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line-strong); border-radius: 999px; margin: 8px 0 20px; }
+  .office-tabs button { font: 600 .8rem var(--sans); color: var(--text-soft); background: none; border: 0; border-radius: 999px; padding: 9px 15px; cursor: pointer; transition: background .3s, color .3s; }
+  .office-tabs button[aria-selected="true"] { background: var(--orange); color: #fff; }
+  .office-tabs button:focus-visible, .sheet-tabs button:focus-visible { outline: 2px solid var(--orange-light); outline-offset: 2px; }
+  .office-note { margin: 22px 0 0; font-size: .78rem !important; color: var(--muted); }
+  .office-stage { background: var(--bg-2) radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 18px 18px; padding: clamp(20px, 3vw, 40px); display: grid; align-items: center; }
+  .slide-main { position: relative; border-radius: 6px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+  .slide-main img { width: 100%; height: auto; }
+  .snav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(30,30,30,.75); color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; opacity: .85; transition: opacity .3s, background .3s; }
+  .snav:hover { opacity: 1; background: var(--orange); }
+  .snav.prev { left: 12px; } .snav.next { right: 12px; }
+  .thumbs { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; margin-top: 14px; }
+  .thumbs button { padding: 0; border: 2px solid transparent; border-radius: 4px; overflow: hidden; cursor: pointer; background: none; opacity: .6; transition: opacity .3s, border-color .3s; }
+  .thumbs button:hover { opacity: 1; }
+  .thumbs button[aria-current="true"] { border-color: var(--orange); opacity: 1; }
+  .thumbs img { width: 100%; height: auto; }
+  .zoomable { position: relative; display: block; padding: 0; border: 0; background: none; cursor: zoom-in; width: 100%; }
+  .zoom-hint { position: absolute; right: 12px; bottom: 12px; font: 600 .66rem var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 7px 11px; border-radius: var(--radius); background: rgba(30,30,30,.8); color: #fff; }
+  .page-prev { max-width: 440px; margin: 0 auto; }
+  .page-prev img { width: 100%; height: auto; border-radius: 3px; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+  .sheet-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+  .sheet-tabs button { font: 500 .8rem var(--sans); padding: 8px 14px; border-radius: 4px 4px 0 0; border: 1px solid var(--line-strong); border-bottom: 0; background: none; color: var(--text-soft); cursor: pointer; }
+  .sheet-tabs button.on { background: #fff; color: #1e1e1e; border-color: #fff; }
+  .sheet img { width: 100%; height: auto; border-radius: 0 4px 4px 4px; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+  .stamps { display: grid; grid-template-columns: 1fr 1.4fr; gap: 30px; align-items: end; }
+  .stamps figure { margin: 0; }
+  .stamp-art { background: #fff; border-radius: 6px; padding: 30px; display: grid; place-items: center; aspect-ratio: 16 / 10; }
+  .stamp-art img { max-height: 100%; max-width: 90%; }
+  .stamps figcaption { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; font-size: .85rem; color: var(--muted); }
+  .lightbox { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 92vh; }
+  .lightbox::backdrop { background: rgba(5,5,6,.88); }
+  .lightbox img { max-width: 94vw; max-height: 88vh; width: auto; height: auto; border-radius: 4px; }
+  .lightbox .close { position: fixed; top: 18px; right: 22px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: rgba(30,30,30,.8); color: #fff; font-size: 1.4rem; cursor: pointer; }
+
   .toast { position: fixed; left: 50%; bottom: 30px; transform: translate(-50%, 20px); background: var(--orange); color: #fff; padding: 12px 20px; border-radius: var(--radius); font-size: .85rem; opacity: 0; transition: opacity .3s, transform .3s; z-index: 300; pointer-events: none; }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
@@ -130,7 +169,9 @@
     .scale-row .sample { grid-column: 1 / -1; }
   }
   @media (max-width: 860px) {
-    .dp-hero-grid, .concept, .rules, .type-cards, .motion, .cards-flip { grid-template-columns: 1fr; }
+    .dp-hero-grid, .concept, .rules, .type-cards, .motion, .cards-flip, .office, .stamps { grid-template-columns: 1fr; }
+    .office-side { border-right: 0; border-bottom: 1px solid var(--line); }
+    .thumbs { grid-template-columns: repeat(5, 1fr); }
     .dp-toc { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 560px) {
@@ -356,10 +397,53 @@
         <span class="eyebrow">06 · Supports</span>
         <h2>La marque <em>en situation</em></h2>
       </div>
-      <p>Papeterie, signature e-mail et favicons, prêts à l'emploi.</p>
+      <p>Modèles Office, papeterie, signature e-mail et favicons : les supports du quotidien aux couleurs d'EGREGORE.</p>
     </div>
 
-    <h3 class="dp-h3" style="margin-top:0">Papeterie</h3>
+    <div class="office reveal">
+      <div class="office-side">
+        <div class="office-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 16.5h7"/></svg></div>
+        <h3>Modèles Office</h3>
+        <p>Présentation PowerPoint de 10 diapositives, papier à lettre Word et tableau de bord Excel. Chaque modèle existe en fichier classique et en modèle réutilisable.</p>
+        <div class="office-tabs" role="tablist" aria-label="Modèles Office">
+          <button role="tab" aria-selected="true" aria-controls="pane-ppt" id="tab-ppt">PowerPoint</button>
+          <button role="tab" aria-selected="false" aria-controls="pane-word" id="tab-word" tabindex="-1">Word</button>
+          <button role="tab" aria-selected="false" aria-controls="pane-xls" id="tab-xls" tabindex="-1">Excel</button>
+        </div>
+        <div class="office-dl" data-for="pane-ppt"><span class="dp-dl"><a href="assets/design-pack/modeles/EGREGORE-Modele-Presentation.pptx" download>PPTX</a><a href="assets/design-pack/modeles/EGREGORE-Modele-Presentation.potx" download>Modèle POTX</a></span></div>
+        <div class="office-dl" data-for="pane-word" hidden><span class="dp-dl"><a href="assets/design-pack/modeles/EGREGORE-Modele-Lettre.docx" download>DOCX</a><a href="assets/design-pack/modeles/EGREGORE-Modele-Lettre.dotx" download>Modèle DOTX</a></span></div>
+        <div class="office-dl" data-for="pane-xls" hidden><span class="dp-dl"><a href="assets/design-pack/modeles/EGREGORE-Modele-Tableau-de-bord.xlsx" download>XLSX</a><a href="assets/design-pack/modeles/EGREGORE-Modele-Tableau-de-bord.xltx" download>Modèle XLTX</a></span></div>
+        <p class="office-note">Polices : Cormorant Garamond et Inter, gratuites sur Google Fonts. À installer sur l'ordinateur pour un rendu fidèle.</p>
+      </div>
+      <div class="office-stage">
+        <div class="pane" id="pane-ppt" role="tabpanel" aria-labelledby="tab-ppt">
+          <div class="slide-main">
+            <img id="slide-big" src="assets/design-pack/modeles/apercus/presentation-01.webp" alt="Diapositive 1 : couverture" width="1600" height="900">
+            <button class="snav prev" type="button" aria-label="Diapositive précédente">‹</button>
+            <button class="snav next" type="button" aria-label="Diapositive suivante">›</button>
+          </div>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+        <div class="pane" id="pane-word" role="tabpanel" aria-labelledby="tab-word" hidden>
+          <button class="page-prev zoomable" type="button" data-src="assets/design-pack/modeles/apercus/lettre.webp" aria-label="Agrandir la lettre">
+            <img src="assets/design-pack/modeles/apercus/lettre.webp" alt="Modèle de lettre EGREGORE au format A4" loading="lazy" width="1000" height="1414">
+            <span class="zoom-hint">Agrandir</span>
+          </button>
+        </div>
+        <div class="pane" id="pane-xls" role="tabpanel" aria-labelledby="tab-xls" hidden>
+          <div class="sheet-tabs">
+            <button type="button" class="on" data-img="assets/design-pack/modeles/apercus/tableau-de-bord.webp">Tableau de bord</button>
+            <button type="button" data-img="assets/design-pack/modeles/apercus/saisie.webp">Saisie</button>
+          </div>
+          <button class="sheet zoomable" type="button" data-src="assets/design-pack/modeles/apercus/tableau-de-bord.webp" aria-label="Agrandir la feuille">
+            <img id="sheet-img" src="assets/design-pack/modeles/apercus/tableau-de-bord.webp" alt="Onglet Tableau de bord du modèle Excel" loading="lazy">
+            <span class="zoom-hint">Agrandir</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="dp-h3">Papeterie</h3>
     <p class="hint">Carte de visite 85 × 55 mm, PDF avec 3 mm de fond perdu. Survolez ou touchez une carte pour la retourner.</p>
     <div class="cards-flip reveal-stagger">
       <figure class="flip">
@@ -376,6 +460,14 @@
         </div>
         <figcaption>Verso <span class="dp-dl"><a href="assets/design-pack/papeterie/carte-visite-verso.pdf" download>PDF</a><a href="assets/design-pack/papeterie/carte-visite-verso.svg" download>SVG</a><a href="assets/design-pack/papeterie/carte-visite-verso.png" download>PNG</a></span></figcaption>
       </figure>
+    </div>
+
+    <p class="hint" style="margin:48px 0 22px">Tampons une encre, en orange foncé. Texte vectorisé : ils ne dépendent d'aucune police.</p>
+    <div class="stamps reveal-stagger">
+      <figure><div class="stamp-art"><img src="assets/design-pack/papeterie/tampons/tampon-rond.svg" alt="Tampon rond EGREGORE Conseil" loading="lazy"></div>
+        <figcaption>Tampon rond <span class="dp-dl"><a href="assets/design-pack/papeterie/tampons/tampon-rond.svg" download>SVG</a></span></figcaption></figure>
+      <figure><div class="stamp-art"><img src="assets/design-pack/papeterie/tampons/tampon-rectangulaire.svg" alt="Tampon rectangulaire EGREGORE Conseil" loading="lazy"></div>
+        <figcaption>Tampon rectangulaire <span class="dp-dl"><a href="assets/design-pack/papeterie/tampons/tampon-rectangulaire.svg" download>SVG</a></span></figcaption></figure>
     </div>
 
     <div class="split-block top" style="margin-top:20px">
@@ -413,11 +505,12 @@
   <div class="container">
     <svg class="hull" viewBox="0 0 400 60" aria-hidden="true"><path pathLength="1" d="M8 22 Q210 34 392 8 C370 56 120 58 8 22 Z"/></svg>
     <h2 class="reveal">Tout le pack, <em>en un fichier</em></h2>
-    <p class="reveal">Logos SVG et PNG, favicons, papeterie et signature.</p>
+    <p class="reveal">Logos SVG et PNG, favicons, papeterie, tampons, modèles Office et signature.</p>
     <a class="btn btn-primary reveal" href="assets/egregore-design-pack.zip" download>Télécharger le ZIP <span class="arrow">↓</span></a>
   </div>
 </section>
 
+<dialog class="lightbox" id="lightbox" aria-label="Aperçu agrandi"><button class="close" type="button" aria-label="Fermer">×</button><img alt=""></dialog>
 <div class="toast" role="status" aria-live="polite"></div>
 <script>
   (function () {
@@ -437,6 +530,67 @@
     document.querySelectorAll(".flip-inner").forEach(function (c) {
       c.addEventListener("click", function () { c.parentNode.classList.toggle("on"); });
     });
+
+    // modèles Office : onglets
+    var tabs = [].slice.call(document.querySelectorAll(".office-tabs [role=tab]"));
+    function selectTab(t) {
+      tabs.forEach(function (o) {
+        var on = o === t;
+        o.setAttribute("aria-selected", on); o.tabIndex = on ? 0 : -1;
+        document.getElementById(o.getAttribute("aria-controls")).hidden = !on;
+        document.querySelector('.office-dl[data-for="' + o.getAttribute("aria-controls") + '"]').hidden = !on;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { selectTab(t); });
+      t.addEventListener("keydown", function (e) {
+        var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (d) { var n = tabs[(i + d + tabs.length) % tabs.length]; selectTab(n); n.focus(); }
+      });
+    });
+
+    // diapositives
+    var names = ["Couverture", "Sommaire", "Intercalaire", "Votre situation", "Chiffres clés", "Graphique commenté", "Préconisations", "Méthode", "Interlocuteurs", "Conclusion"];
+    var big = document.getElementById("slide-big"), thumbs = document.getElementById("thumbs"), cur = 0;
+    var base = "assets/design-pack/modeles/apercus/presentation-";
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    function show(i) {
+      cur = (i + names.length) % names.length;
+      big.src = base + pad(cur + 1) + ".webp";
+      big.alt = "Diapositive " + (cur + 1) + " : " + names[cur].toLowerCase();
+      [].forEach.call(thumbs.children, function (b, k) { b.setAttribute("aria-current", k === cur); });
+    }
+    names.forEach(function (n, k) {
+      var b = document.createElement("button");
+      b.type = "button"; b.title = n; b.setAttribute("aria-label", "Diapositive " + (k + 1) + " : " + n);
+      b.innerHTML = '<img src="' + base + pad(k + 1) + '-mini.webp" alt="" loading="lazy" width="320" height="180">';
+      b.addEventListener("click", function () { show(k); });
+      thumbs.appendChild(b);
+    });
+    document.querySelector(".snav.prev").addEventListener("click", function () { show(cur - 1); });
+    document.querySelector(".snav.next").addEventListener("click", function () { show(cur + 1); });
+    show(0);
+
+    // onglets Excel
+    var sheetBtn = document.querySelector(".sheet"), sheetImg = document.getElementById("sheet-img");
+    document.querySelectorAll(".sheet-tabs button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll(".sheet-tabs button").forEach(function (o) { o.classList.toggle("on", o === b); });
+        sheetImg.src = b.dataset.img; sheetBtn.dataset.src = b.dataset.img;
+        sheetImg.alt = "Onglet " + b.textContent + " du modèle Excel";
+      });
+    });
+
+    // agrandissement
+    var lb = document.getElementById("lightbox");
+    document.querySelectorAll(".zoomable").forEach(function (z) {
+      z.addEventListener("click", function () {
+        var img = lb.querySelector("img"); img.src = z.dataset.src; img.alt = z.querySelector("img").alt;
+        lb.showModal();
+      });
+    });
+    lb.querySelector(".close").addEventListener("click", function () { lb.close(); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
 
     // démo motion : joue à l'apparition, rejoue au clic
     var stage = document.getElementById("stage");
